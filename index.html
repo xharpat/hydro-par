@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HYDRO-PAR — 2.5D Pipe-Routing Puzzle</title>
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand-group">
+        <div class="brand-badge">HP</div>
+        <div>
+          <h1 class="brand-title">HYDRO-PAR</h1>
+          <div class="level-subtitle" id="levelName">Sector 01 — First Flow</div>
+        </div>
+      </div>
+
+      <div class="stats-group">
+        <div class="stat-pill">
+          <span class="stat-label">MOVES</span>
+          <span class="stat-value" id="movesValue">0</span>
+        </div>
+        <div class="stat-pill par-pill">
+          <span class="stat-label">PAR</span>
+          <span class="stat-value" id="parValue">0</span>
+        </div>
+        <div class="stat-pill" id="gaugePill" hidden>
+          <span class="stat-label">GAUGE</span>
+          <span class="stat-value" id="gaugeValue">0/0</span>
+        </div>
+        <div class="stat-pill stars-pill" aria-label="Projected rating">
+          <span class="stars" id="starsPreview">★★★</span>
+        </div>
+      </div>
+
+      <div class="actions-group">
+        <button id="musicBtn" class="icon-btn" title="Toggle Background Music" aria-label="Toggle Background Music">♫</button>
+        <button id="muteBtn" class="icon-btn" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">🔊</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <aside class="side-panel left-panel">
+        <div class="panel-card">
+          <div class="panel-heading">SECTORS</div>
+          <div class="level-grid" id="levelButtons"></div>
+          <button id="proceduralBtn" class="btn secondary-btn full-width" title="Generate a guaranteed-solvable puzzle">
+            ⚡ Random Sector
+          </button>
+          <div class="diff-row" role="group" aria-label="Random sector difficulty">
+            <button class="diff-btn" data-diff="easy">EASY</button>
+            <button class="diff-btn active" data-diff="hard">HARD</button>
+            <button class="diff-btn" data-diff="expert">EXPERT</button>
+          </div>
+        </div>
+
+        <div class="panel-card legend-card">
+          <div class="panel-heading">HARDWARE</div>
+          <ul class="legend-list">
+            <li><span class="swatch swatch-std"></span> PVC / Copper (1 move)</li>
+            <li><span class="swatch swatch-locked"></span> Brass Anchor (Locked)</li>
+            <li><span class="swatch swatch-rusted"></span> Rusted Pipe (2 moves)</li>
+            <li><span class="swatch swatch-gauge"></span> Pressure Gauge (Required)</li>
+            <li><span class="swatch swatch-green"></span> Matched Port Ring</li>
+            <li><span class="swatch swatch-amber"></span> Open / Leak Risk</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="canvas-wrap">
+        <div class="canvas-frame" id="canvasFrame">
+          <canvas id="gameCanvas"></canvas>
+          <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+          <div class="overlay hidden" id="resultOverlay">
+            <div class="overlay-card" id="overlayCard">
+              <div class="overlay-badge" id="overlayBadge">COMPLETE</div>
+              <h2 id="overlayTitle">Sector Pressurized</h2>
+              <div class="overlay-stars" id="overlayStars">★★★</div>
+              <p class="overlay-desc" id="overlayDesc">Zero leaks detected.</p>
+              <div class="overlay-stats">
+                <div><span>Moves</span><strong id="overlayMoves">0</strong></div>
+                <div><span>Par</span><strong id="overlayPar">0</strong></div>
+                <div><span>Leaks</span><strong id="overlayLeaks">0</strong></div>
+              </div>
+              <div class="overlay-actions" id="overlayActions"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel right-panel">
+        <div class="panel-card control-card">
+          <div class="panel-heading">CONTROLS</div>
+          <p class="hint-text" id="levelHint">Tap any unlocked pipe to rotate it clockwise. Align glowing rings green, seal dead ends, then open the valve.</p>
+          <button id="openValveBtn" class="btn primary-btn full-width valve-btn">
+            <span class="valve-icon">◉</span>
+            <span>OPEN VALVE</span>
+          </button>
+          <div class="btn-row">
+            <button id="undoBtn" class="btn secondary-btn">↶ Undo</button>
+            <button id="resetBtn" class="btn secondary-btn">↺ Reset</button>
+          </div>
+          <button id="ringsToggleBtn" class="btn secondary-btn full-width toggle-btn" title="Hide green/amber port alignment hints for a harder challenge">
+            ◉ Port Rings: ON
+          </button>
+          <button id="stopFlowBtn" class="btn danger-btn full-width hidden">
+            ■ Close Valve
+          </button>
+        </div>
+
+        <div class="panel-card status-card">
+          <div class="panel-heading">PRESSURE LOG</div>
+          <div class="status-line">
+            <span>State</span>
+            <strong id="stateLabel">STANDBY</strong>
+          </div>
+          <div class="status-line">
+            <span>Open Ports</span>
+            <strong id="openPortsValue">0</strong>
+          </div>
+          <div class="status-line">
+            <span>Tanks</span>
+            <strong id="tanksValue">0/1</strong>
+          </div>
+          <div class="status-line">
+            <span>Audio</span>
+            <strong id="audioStatusValue">TAP TO START</strong>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="js/game.js?v=4"></script>
+</body>
+</html>
