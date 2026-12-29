@@ -1,9 +1,9 @@
 import { COLS, ROWS, MODIFIERS } from './constants.js';
 import { getMoveCost, cloneTile } from './pipes.js';
 import { computeFlowPlan, countOpenPorts } from './simulation.js';
-import { HANDCRAFTED_LEVELS, instantiateHandcraftedLevel, generateProceduralLevel } from './levels.js?v=4';
-import { HydroRenderer } from './renderer.js?v=4';
-import { sound } from './audio.js?v=4';
+import { HANDCRAFTED_LEVELS, instantiateHandcraftedLevel, generateProceduralLevel } from './levels.js?v=5';
+import { HydroRenderer } from './renderer.js?v=5';
+import { sound } from './audio.js?v=5';
 
 const STORAGE_KEY = 'hydroParBestStars_v1';
 
@@ -306,8 +306,9 @@ class HydroParGame {
       tile.rot = last.prevRot;
       tile.highlightPulse = 0.8;
     }
-    this.moves = Math.max(0, this.moves - last.cost);
+    this.moves += last.cost;
     sound.playClick();
+    this.showToast(`Undo: +${last.cost} move${last.cost === 1 ? '' : 's'}`);
     this.updateHUD();
   }
 
